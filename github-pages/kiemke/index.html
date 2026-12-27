@@ -1,0 +1,20 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiểm kê</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:560px;margin:auto;padding:10px}input,select,button{font:inherit;padding:10px;margin:4px 0;box-sizing:border-box}input,select,.big{width:100%}.big{padding:18px;background:#15803d;color:#fff;border:0;border-radius:10px}video{width:100%;border-radius:10px}li{border-bottom:1px solid #8886;padding:6px 0;word-break:break-all}[hidden]{display:none!important}</style></head><body>
+<a href="../">‹ Tra cứu giá</a> · <b>KIỂM KÊ</b> · <span id="net"></span>
+<div id="login"><input id="name" placeholder="Tên nhân viên" maxlength="80"><input id="token" type="password" placeholder="Mã truy cập do quản lý cấp"><button id="enter" class="big">Vào kiểm kê</button></div>
+<div id="app" hidden>
+<p><span id="who"></span> <button id="logout">Đăng xuất</button></p>
+<select id="session"></select>
+<video id="camera" autoplay muted playsinline hidden></video>
+<button id="scan" class="big">Quét mã</button><button id="flash" hidden>⚡ Đèn</button><button id="again" hidden></button>
+<input id="manual" placeholder="Hoặc nhập mã rồi nhấn Enter" maxlength="64">
+<p id="msg" role="status"></p><p id="counts"></p><button id="sync">Đồng bộ ngay</button>
+<ul id="list"></ul>
+<details id="admin" hidden><summary><b>Quản trị kiểm kê</b></summary>
+<input id="sname" placeholder="Tên phiên mới"><button id="create">Tạo phiên</button><button id="open">Mở phiên đang chọn</button><button id="close">Đóng phiên đang chọn</button><br>
+<input id="uname" placeholder="Tên nhân viên mới"><button id="adduser">Cấp mã</button><br>
+<button data-get="status">Trạng thái/lỗi</button><button data-get="report">Báo cáo phiên</button><button data-get="events">Lượt quét phiên</button><button data-get="audit">Nhật ký sửa</button><button id="retry">Gửi lại lỗi / duyệt bản chờ</button>
+<pre id="out" style="white-space:pre-wrap"></pre></details>
+</div>
+<script>window.KIEMKE_API="";/* dán URL Worker, ví dụ https://kiemke-api.xxx.workers.dev */</script>
+<script src="camera-core.js"></script><script src="kiemke.js"></script></body></html>

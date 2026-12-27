@@ -1,0 +1,23 @@
+name = "kiemke-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+[vars]
+ALLOWED_ORIGIN = "https://khoi87261-a11y.github.io"
+[triggers]
+crons = ["*/5 * * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "kiemke"
+database_id = "DIEN_ID_D1"
+[[queues.producers]]
+binding = "QUEUE"
+queue = "kiemke-sync"
+[[queues.consumers]]
+queue = "kiemke-sync"
+max_batch_size = 20
+max_batch_timeout = 2
+max_concurrency = 1
+max_retries = 10
+dead_letter_queue = "kiemke-dlq"
+[[queues.consumers]]
+queue = "kiemke-dlq"
